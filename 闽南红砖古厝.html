@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>红砖古厝 · 闽南乡韵课堂测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #7a3e2a;
+            font-family: 'Segoe UI', '华文楷书', 'Noto Serif SC', 'Georgia', 'Times New Roman', serif;
+            padding: 2rem 1.5rem;
+            color: #2d2418;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(45deg, rgba(180, 80, 50, 0.25) 0px, rgba(180, 80, 50, 0.25) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "🏮";
+            font-size: 130px;
+            opacity: 0.1;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            pointer-events: none;
+            transform: rotate(-10deg);
+        }
+
+        .test-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background-color: #fff6ed;
+            background-image: radial-gradient(circle at 10% 20%, rgba(200, 120, 70, 0.05) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            border-radius: 2rem 0.5rem 2rem 0.5rem;
+            box-shadow: 0 25px 40px rgba(40, 20, 5, 0.3), inset 0 1px 3px rgba(255, 235, 200, 0.9);
+            padding: 2rem 2rem 2.5rem;
+            border: 1px solid #cc9f6e;
+            position: relative;
+            z-index: 2;
+        }
+
+        .test-container::before {
+            content: "⿅";
+            font-size: 3rem;
+            color: #b3522a;
+            opacity: 0.2;
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-family: serif;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            text-align: center;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #9b4a2c, #ca7a3e, #ac5c32);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .sub {
+            text-align: center;
+            font-style: italic;
+            color: #a76238;
+            border-bottom: 2px solid #e4bc8c;
+            padding-bottom: 0.7rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            background: #fef0e0;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            border-radius: 40px;
+        }
+
+        .quiz-section {
+            background: #fef5ea;
+            border-radius: 1.5rem 2rem 1.5rem 2rem;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 2.2rem;
+            box-shadow: 0 8px 18px rgba(80, 40, 15, 0.15);
+            border-left: 12px solid #c47a44;
+            border-right: 1px solid #e7c7a8;
+            transition: all 0.2s;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 6px solid #bb6b3a;
+            padding-left: 18px;
+            color: #87431d;
+            background: linear-gradient(90deg, #fff0e0, transparent);
+        }
+
+        .tea-icon {
+            font-size: 1.8rem;
+        }
+
+        .choice-item {
+            background: #ffffffcc;
+            backdrop-filter: blur(2px);
+            padding: 1rem 1rem 1rem 1.8rem;
+            margin-bottom: 1.2rem;
+            border-radius: 1.2rem;
+            border: 1px solid #efcfaa;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: 0.1s;
+        }
+        .choice-question {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.6rem;
+            color: #5e2e18;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 8px;
+            padding-left: 0.8rem;
+        }
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff3e8;
+            padding: 5px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            border: 1px solid #e2bc8b;
+            transition: 0.1s;
+        }
+        .options label:hover {
+            background: #f7e5d2;
+        }
+
+        .fill-blank-group {
+            background: #fff6eb;
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #f0cfaa;
+        }
+        .blank-item {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 12px;
+            background: #ffffffc2;
+            padding: 0.7rem 1rem;
+            border-radius: 1.2rem;
+            transition: 0.1s;
+        }
+        .sentence {
+            font-size: 1rem;
+            flex: 3;
+            font-weight: 500;
+        }
+        .blank-select {
+            background: #fff1e2;
+            border: 1px solid #c98f58;
+            padding: 7px 14px;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #5f341b;
+            cursor: pointer;
+            min-width: 120px;
+        }
+        .word-bank {
+            margin-top: 12px;
+            background: #e9dac8;
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #8b4a28;
+            font-weight: 500;
+        }
+
+        .result-panel {
+            background: #dbbc97;
+            border-radius: 2rem;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            gap: 18px;
+            box-shadow: 0 10px 18px rgba(60, 30, 8, 0.2);
+            border: 1px solid #f7dbb0;
+        }
+        .score-box {
+            background: #632c14;
+            padding: 8px 24px;
+            border-radius: 50px;
+            color: #ffefcf;
+            font-weight: bold;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+        .btn-submit {
+            background: #b85c2c;
+            border: none;
+            padding: 12px 32px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            color: #fff3e0;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .btn-submit:hover {
+            background: #9b451e;
+            transform: scale(0.97);
+        }
+        .mistake-hint {
+            font-size: 0.9rem;
+            background: #fff0db;
+            border-radius: 2rem;
+            padding: 6px 20px;
+            color: #b3562a;
+            font-weight: 500;
+        }
+
+        /* 错误高亮 - 只标记选错的题目 */
+        .choice-item.error-highlight {
+            background: #ffe1d0 !important;
+            border-left: 6px solid #e35121 !important;
+        }
+        .blank-item.error-highlight {
+            background: #ffe1cf !important;
+            border-left: 6px solid #e35121 !important;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #c08958;
+            background: #f9efdfaa;
+            border-radius: 2rem;
+            padding: 6px;
+        }
+
+        @media (max-width: 700px) {
+            .test-container {
+                padding: 1rem;
+            }
+            .quiz-section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="test-container">
+    <h1>
+        <span>🏮</span> 红砖古厝 · 乡韵考堂 <span>🧧</span>
+    </h1>
+    <div class="sub">「 燕尾脊下听书声，红砖墙里蕴乡情 」</div>
+
+    <!-- 一、选择题 -->
+    <div class="quiz-section" id="choiceSection">
+        <div class="section-title">
+            <span class="tea-icon">📖</span> 一、闽南·红砖古厝选择题
+        </div>
+        <div id="choices-container">
+            <div class="choice-item" data-qid="0">
+                <div class="choice-question">1. 根据课文，闽南砖头呈现红色的最主要的自然原因是：（）</div>
+                <div class="options">
+                    <label><input type="radio" name="choice0" value="A"> A. 当地人们喜欢用红色的颜料粉刷墙壁。</label>
+                    <label><input type="radio" name="choice0" value="B"> B. 当地采用了独特的烧制工艺。</label>
+                    <label><input type="radio" name="choice0" value="C"> C. 当地的土壤铁元素丰富，土壤本身就带有红色的色彩。</label>
+                    <label><input type="radio" name="choice0" value="D"> D. 红色象征着吉祥、幸福和生命力。</label>
+                </div>
+            </div>
+            <div class="choice-item" data-qid="1">
+                <div class="choice-question">2. 关于“燕尾脊”，下列哪个说法与课文内容不符？（）</div>
+                <div class="options">
+                    <label><input type="radio" name="choice1" value="A"> A. 它像燕子的尾巴一样翘起。</label>
+                    <label><input type="radio" name="choice1" value="B"> B. 它只有装饰作用，为了让房子更好看。</label>
+                    <label><input type="radio" name="choice1" value="C"> C. 它有助于雨水快速流走，并能减小风力。</label>
+                    <label><input type="radio" name="choice1" value="D"> D. 它带有当地居民期望游子归乡的愿望。</label>
+                </div>
+            </div>
+            <div class="choice-item" data-qid="2">
+                <div class="choice-question">3. 课文中“穿西装，戴斗笠”是用来形容什么的？（）</div>
+                <div class="options">
+                    <label><input type="radio" name="choice2" value="A"> A. 闽南地区人们的传统穿着打扮。</label>
+                    <label><input type="radio" name="choice2" value="B"> B. 从南洋回来的华侨独特的穿衣风格。</label>
+                    <label><input type="radio" name="choice2" value="C"> C. 一种融合了中西建筑风格的新式建筑。</label>
+                    <label><input type="radio" name="choice2" value="D"> D. 红砖古厝中墙面和屋顶的颜色搭配。</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二、选词填空 -->
+    <div class="quiz-section" id="fillSection">
+        <div class="section-title"><span class="tea-icon">✍️</span> 二、古厝文脉·选词填空</div>
+        
+        <!-- 核心词汇版 -->
+        <div class="fill-blank-group" id="coreFillGroup">
+            <div style="font-weight: bold; margin-bottom: 12px; color:#a0461c;">🏺 【核心词汇】 期望 &nbsp; 象征 &nbsp; 融合</div>
+            <div class="blank-item" data-fill="core0">
+                <div class="sentence">1. 这座城市 ______ 了现代与传统的风格。</div>
+                <select class="blank-select core-select" data-group="core" data-idx="0">
+                    <option value="">—— 请选择 ——</option>
+                    <option value="融合">融合</option>
+                    <option value="象征">象征</option>
+                    <option value="期望">期望</option>
+                </select>
+            </div>
+            <div class="blank-item" data-fill="core1">
+                <div class="sentence">2. 在中国，月亮常常 ______ 思念与团圆。</div>
+                <select class="blank-select core-select" data-group="core" data-idx="1">
+                    <option value="">—— 请选择 ——</option>
+                    <option value="融合">融合</option>
+                    <option value="象征">象征</option>
+                    <option value="期望">期望</option>
+                </select>
+            </div>
+            <div class="blank-item" data-fill="core2">
+                <div class="sentence">3. 老师 ______ 同学们认真学习，不断进步。</div>
+                <select class="blank-select core-select" data-group="core" data-idx="2">
+                    <option value="">—— 请选择 ——</option>
+                    <option value="融合">融合</option>
+                    <option value="象征">象征</option>
+                    <option value="期望">期望</option>
+                </select>
+            </div>
+            <div class="word-bank">📖 每个词语仅可使用一次，但只有选错的填空才会被标红（正确即使重复也不标红）</div>
+        </div>
+
+        <!-- 拓展词汇版 -->
+        <div class="fill-blank-group" id="extFillGroup">
+            <div style="font-weight: bold; margin-bottom: 12px; color:#a0461c;">🌸 【拓展词汇】 称作 &nbsp; 典范 &nbsp; 引人注目</div>
+            <div class="blank-item" data-fill="ext0">
+                <div class="sentence">1. 中国人把春节的前一天 ______ 除夕。</div>
+                <select class="blank-select ext-select" data-group="ext" data-idx="0">
+                    <option value="">—— 请选择 ——</option>
+                    <option value="称作">称作</option>
+                    <option value="典范">典范</option>
+                    <option value="引人注目">引人注目</option>
+                </select>
+            </div>
+            <div class="blank-item" data-fill="ext1">
+                <div class="sentence">2. 她的学习态度是大家的 ______ 。</div>
+                <select class="blank-select ext-select" data-group="ext" data-idx="1">
+                    <option value="">—— 请选择 ——</option>
+                    <option value="称作">称作</option>
+                    <option value="典范">典范</option>
+                    <option value="引人注目">引人注目</option>
+                </select>
+            </div>
+            <div class="blank-item" data-fill="ext2">
+                <div class="sentence">3. 她今天穿了一件红色的连衣裙，在人群中格外 ______ 。</div>
+                <select class="blank-select ext-select" data-group="ext" data-idx="2">
+                    <option value="">—— 请选择 ——</option>
+                    <option value="称作">称作</option>
+                    <option value="典范">典范</option>
+                    <option value="引人注目">引人注目</option>
+                </select>
+            </div>
+            <div class="word-bank">📖 每个词语仅可使用一次，但只有选错的填空才会被标红（正确即使重复也不标红）</div>
+        </div>
+    </div>
+
+    <!-- 结果面板 -->
+    <div class="result-panel" id="resultPanel">
+        <div class="score-box" id="scoreDisplay">📊 正确: 0 / 错误: 0</div>
+        <button class="btn-submit" id="submitBtn">🏮 提交·闽南乡韵🏮</button>
+        <div class="mistake-hint" id="mistakeTip">✨ 所有题目均可随时修改，错题会单独标红（只标选错的，不因重复而误标）</div>
+    </div>
+    <footer>「 红砖燕脊凝智慧，一题一解见真章 」—— 每个错题独立标红，修改后再次提交更新成绩</footer>
+</div>
+
+<script>
+    // ---------- 正确答案 ----------
+    const CORRECT_CHOICES = ["C", "B", "C"];
+    const CORE_ANS = ["融合", "象征", "期望"];
+    const EXT_ANS = ["称作", "典范", "引人注目"];
+
+    // ---------- 辅助函数 ----------
+    function getChoiceAnswers() {
+        let answers = [];
+        for (let i = 0; i < 3; i++) {
+            let selected = document.querySelector(`input[name="choice${i}"]:checked`);
+            answers.push(selected ? selected.value : null);
+        }
+        return answers;
+    }
+    
+    function getCoreFillAnswers() {
+        let selects = document.querySelectorAll('#coreFillGroup .core-select');
+        return Array.from(selects).map(sel => sel.value);
+    }
+    
+    function getExtFillAnswers() {
+        let selects = document.querySelectorAll('#extFillGroup .ext-select');
+        return Array.from(selects).map(sel => sel.value);
+    }
+    
+    /**
+     * 评估选词填空：返回两个数组
+     * - finalCorrect: 最终是否正确（内容匹配 && 词语唯一），用于计分
+     * - contentCorrect: 仅内容是否正确（与答案匹配），用于高亮（只标红选错的）
+     */
+    function evaluateFillBlanks(userAnswers, correctAnswers) {
+        // 统计每个词语出现的次数
+        const freq = new Map();
+        for (let val of userAnswers) {
+            if (val !== "") {
+                freq.set(val, (freq.get(val) || 0) + 1);
+            }
+        }
+        
+        const finalCorrect = [];
+        const contentCorrect = [];
+        
+        for (let i = 0; i < userAnswers.length; i++) {
+            const val = userAnswers[i];
+            const isContentMatch = (val === correctAnswers[i]);
+            contentCorrect.push(isContentMatch);
+            
+            if (val === "") {
+                finalCorrect.push(false);
+            } else {
+                const isUnique = (freq.get(val) === 1);
+                finalCorrect.push(isContentMatch && isUnique);
+            }
+        }
+        
+        return { finalCorrect, contentCorrect };
+    }
+    
+    // 高亮错误：只高亮内容选错的题目（contentCorrect = false）
+    function highlightErrors(choiceCorrectArr, coreContentCorrect, extContentCorrect) {
+        // 清除所有高亮
+        document.querySelectorAll('.choice-item').forEach(el => el.classList.remove('error-highlight'));
+        document.querySelectorAll('.blank-item').forEach(el => el.classList.remove('error-highlight'));
+        
+        // 高亮错误的选择题
+        for (let i = 0; i < choiceCorrectArr.length; i++) {
+            if (!choiceCorrectArr[i]) {
+                const choiceDiv = document.querySelector(`.choice-item[data-qid="${i}"]`);
+                if (choiceDiv) choiceDiv.classList.add('error-highlight');
+            }
+        }
+        
+        // 高亮核心填空：只根据内容是否正确（不因重复而标红）
+        const coreBlanks = document.querySelectorAll('#coreFillGroup .blank-item');
+        for (let i = 0; i < coreContentCorrect.length; i++) {
+            if (!coreContentCorrect[i] && coreBlanks[i]) {
+                coreBlanks[i].classList.add('error-highlight');
+            }
+        }
+        
+        // 高亮拓展填空
+        const extBlanks = document.querySelectorAll('#extFillGroup .blank-item');
+        for (let i = 0; i < extContentCorrect.length; i++) {
+            if (!extContentCorrect[i] && extBlanks[i]) {
+                extBlanks[i].classList.add('error-highlight');
+            }
+        }
+    }
+    
+    // 主提交评分
+    function evaluateTest() {
+        // 1. 选择题
+        const userChoices = getChoiceAnswers();
+        let choiceCorrect = [];
+        let choiceCorrectCount = 0;
+        for (let i = 0; i < CORRECT_CHOICES.length; i++) {
+            const isOk = (userChoices[i] !== null && userChoices[i] === CORRECT_CHOICES[i]);
+            choiceCorrect.push(isOk);
+            if (isOk) choiceCorrectCount++;
+        }
+        
+        // 2. 核心填空
+        const coreUser = getCoreFillAnswers();
+        const coreEval = evaluateFillBlanks(coreUser, CORE_ANS);
+        const coreCorrectCount = coreEval.finalCorrect.filter(v => v === true).length;
+        
+        // 3. 拓展填空
+        const extUser = getExtFillAnswers();
+        const extEval = evaluateFillBlanks(extUser, EXT_ANS);
+        const extCorrectCount = extEval.finalCorrect.filter(v => v === true).length;
+        
+        const totalCorrect = choiceCorrectCount + coreCorrectCount + extCorrectCount;
+        const totalQuestions = 3 + 3 + 3;
+        const wrongCount = totalQuestions - totalCorrect;
+        
+        // 更新分数显示
+        document.getElementById('scoreDisplay').innerHTML = `📊 正确: ${totalCorrect} / 错误: ${wrongCount}`;
+        
+        // 高亮错误（只根据内容是否正确，不因重复而标红）
+        highlightErrors(choiceCorrect, coreEval.contentCorrect, extEval.contentCorrect);
+        
+        // 生成重复词语提示（友好提醒，不影响高亮）
+        let extraMsg = "";
+        const coreRepeatWords = [];
+        const freqCore = new Map();
+        coreUser.forEach(v => { if(v !== "") freqCore.set(v, (freqCore.get(v)||0)+1); });
+        for (let [k, cnt] of freqCore) if (cnt > 1) coreRepeatWords.push(k);
+        if (coreRepeatWords.length > 0) extraMsg += ` 核心组重复词语“${coreRepeatWords.join('、')}”导致相关填空判错（但只有选错的内容被标红）。`;
+        
+        const extRepeatWords = [];
+        const freqExt = new Map();
+        extUser.forEach(v => { if(v !== "") freqExt.set(v, (freqExt.get(v)||0)+1); });
+        for (let [k, cnt] of freqExt) if (cnt > 1) extRepeatWords.push(k);
+        if (extRepeatWords.length > 0) extraMsg += ` 拓展组重复词语“${extRepeatWords.join('、')}”导致相关填空判错（但只有选错的内容被标红）。`;
+        
+        const mistakeTip = document.getElementById('mistakeTip');
+        if (wrongCount === 0) {
+            mistakeTip.innerHTML = '🎉 燕尾飞扬，红砖生辉！全对！您已是闽南文化小行家 🎉';
+            mistakeTip.style.background = "#e9ddb0";
+        } else {
+            mistakeTip.innerHTML = `🍂 尚有 ${wrongCount} 处错题（已单独标红）。${extraMsg} 修改后再次提交即可。`;
+            mistakeTip.style.background = "#ffebd2";
+        }
+        
+        // 轻微动画反馈
+        const panel = document.getElementById('resultPanel');
+        panel.style.transform = 'scale(1.01)';
+        setTimeout(() => { panel.style.transform = ''; }, 200);
+    }
+    
+    // 绑定提交按钮
+    document.getElementById('submitBtn').addEventListener('click', evaluateTest);
+    
+    // 页面初始无高亮
+    window.addEventListener('load', () => {
+        document.querySelectorAll('.choice-item, .blank-item').forEach(el => el.classList.remove('error-highlight'));
+        document.getElementById('scoreDisplay').innerHTML = '📊 正确: 0 / 错误: 0';
+    });
+</script>
+</body>
+</html>
